@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartBacklog – Maquette</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F4F2EE;
+    --surface: #FFFFFF;
+    --border: #E2DDD5;
+    --text: #1A1816;
+    --muted: #8A8278;
+    --accent: #2D6BE4;
+    --accent-light: #EBF0FD;
+    --tag-todo: #F0EDFF;
+    --tag-todo-text: #5B3FD4;
+    --tag-ip: #FFF4E0;
+    --tag-ip-text: #B06B00;
+    --tag-review: #E8F4FF;
+    --tag-review-text: #1565C0;
+    --tag-done: #E6F9F0;
+    --tag-done-text: #1A7A4A;
+    --prio-high: #FF4D4D;
+    --prio-med: #FF9A1F;
+    --prio-low: #4CAF82;
+    --radius: 10px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.07), 0 2px 8px rgba(0,0,0,0.04);
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 14px;
+  }
+
+  /* ── TOPBAR ── */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 16px;
+    letter-spacing: -0.3px;
+  }
+
+  .logo-icon {
+    width: 30px;
+    height: 30px;
+    background: var(--accent);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .btn {
+    padding: 7px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--text);
+    transition: background 0.15s;
+  }
+  .btn:hover { background: var(--bg); }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .btn-primary:hover { background: #1f57cc; }
+
+  .avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid var(--accent);
+  }
+
+  /* ── TOOLBAR ── */
+  .toolbar {
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .project-title {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.4px;
+  }
+
+  .sprint-badge {
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 20px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.3px;
+  }
+
+  .search-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+    min-width: 200px;
+    cursor: text;
+  }
+
+  /* ── KANBAN BOARD ── */
+  .board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    padding: 0 24px 32px;
+    align-items: start;
+  }
+
+  .column {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .col-header {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .col-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 13px;
+  }
+
+  .col-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  .count-badge {
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .col-add {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1;
+    transition: background 0.1s;
+  }
+  .col-add:hover { background: var(--bg); color: var(--text); }
+
+  .col-body {
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 80px;
+  }
+
+  /* ── TICKET CARD ── */
+  .ticket {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 11px 12px;
+    cursor: grab;
+    transition: box-shadow 0.15s, transform 0.1s;
+    box-shadow: var(--shadow);
+  }
+  .ticket:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transform: translateY(-1px);
+  }
+
+  .ticket-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 7px;
+    gap: 8px;
+  }
+
+  .ticket-id {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .prio-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    margin-top: 3px;
+    flex-shrink: 0;
+  }
+
+  .ticket-title {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+    margin-bottom: 9px;
+    color: var(--text);
+  }
+
+  .ticket-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .ticket-tags {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 10px;
+    letter-spacing: 0.2px;
+  }
+
+  .tag-ui    { background: #FFF0F6; color: #C2185B; }
+  .tag-back  { background: #E8F5E9; color: #2E7D32; }
+  .tag-ia    { background: #EDE7F6; color: #512DA8; }
+  .tag-auth  { background: #E3F2FD; color: #1565C0; }
+  .tag-ux    { background: #FFF8E1; color: #F57F17; }
+
+  .sp-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    background: var(--bg);
+    color: var(--muted);
+    padding: 2px 6px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+  }
+
+  .assignee-mini {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    font-size: 9px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ── ADD TICKET BUTTON ── */
+  .add-ticket-btn {
+    margin: 0 10px 10px;
+    padding: 8px;
+    border: 1.5px dashed var(--border);
+    border-radius: 8px;
+    background: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: var(--muted);
+    cursor: pointer;
+    width: calc(100% - 20px);
+    text-align: center;
+    transition: background 0.1s, color 0.1s;
+  }
+  .add-ticket-btn:hover {
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  /* ── IA PANEL (side hint) ── */
+  .ia-hint {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--accent-light);
+    border: 1px solid #c3d6fc;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 500;
+    margin: 0 10px 10px;
+  }
+
+  .ia-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* ── MODAL OVERLAY (ticket detail) ── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .modal-overlay.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .modal {
+    background: var(--surface);
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    width: 520px;
+    max-width: 95vw;
+    padding: 24px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+    transform: translateY(8px);
+    transition: transform 0.2s;
+  }
+  .modal-overlay.open .modal {
+    transform: translateY(0);
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+  }
+
+  .modal-title {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.35;
+    max-width: 400px;
+  }
+
+  .modal-close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--muted);
+    font-size: 20px;
+    line-height: 1;
+    padding: 2px;
+  }
+
+  .modal-meta {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .meta-value {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .modal-section {
+    margin-bottom: 16px;
+  }
+
+  .modal-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 7px;
+  }
+
+  .criteria-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .criteria-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .check-icon {
+    color: var(--prio-low);
+    font-size: 14px;
+    margin-top: 1px;
+    flex-shrink: 0;
+  }
+
+  .ia-generated {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--accent-light);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 500;
+    margin-top: 8px;
+  }
+
+  /* ── STATUS SELECT ── */
+  select {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--surface);
+    cursor: pointer;
+    color: var(--text);
+  }
+
+  /* ── ANNOTATION LABELS ── */
+  .annotation {
+    position: relative;
+  }
+  .ann-label {
+    position: absolute;
+    background: #1A1816;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 3px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 50;
+  }
+  .ann-label::after {
+    content: '';
+    position: absolute;
+    border: 4px solid transparent;
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header>
+  <div class="logo">
+    <div class="logo-icon">SB</div>
+    SmartBacklog
+  </div>
+  <div class="header-right">
+    <div class="search-bar">🔍 Rechercher un ticket...</div>
+    <button class="btn btn-primary" onclick="openModal()">+ Nouveau ticket</button>
+    <div class="avatar">PO</div>
+  </div>
+</header>
+
+<!-- ── TOOLBAR ── -->
+<div class="toolbar">
+  <div class="toolbar-left">
+    <span class="project-title">Tableau Kanban</span>
+    <span class="sprint-badge">Sprint 1</span>
+  </div>
+  <div class="header-right">
+    <button class="btn">Filtrer</button>
+    <button class="btn">Trier</button>
+  </div>
+</div>
+
+<!-- ── KANBAN BOARD ── -->
+<div class="board">
+
+  <!-- TO DO -->
+  <div class="column">
+    <div class="col-header">
+      <div class="col-title">
+        <div class="col-dot" style="background:#9E9E9E"></div>
+        To Do
+        <span class="count-badge">3</span>
+      </div>
+      <button class="col-add" onclick="openModal()">+</button>
+    </div>
+    <div class="col-body">
+
+      <div class="ticket" onclick="openModal()">
+        <div class="ticket-top">
+          <span class="ticket-id">US-01</span>
+          <div class="prio-dot" style="background:var(--prio-high)" title="Priorité haute"></div>
+        </div>
+        <div class="ticket-title">Connexion à mon compte</div>
+        <div class="ticket-footer">
+          <div class="ticket-tags">
+            <span class="tag tag-auth">Auth</span>
+            <span class="tag tag-ui">UI</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:5px">
+            <div class="assignee-mini" style="background:#E3F2FD;color:#1565C0">PO</div>
+            <span class="sp-badge">5</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ticket" onclick="openModal()">
+        <div class="ticket-top">
+          <span class="ticket-id">US-02</span>
+          <div class="prio-dot" style="background:var(--prio-med)" title="Priorité moyenne"></div>
+        </div>
+        <div class="ticket-title">Interface moderne et intuitive</div>
+        <div class="ticket-footer">
+          <div class="ticket-tags">
+            <span class="tag tag-ux">UX</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:5px">
+            <div class="assignee-mini" style="background:#FFF8E1;color:#F57F17">ME</div>
+            <span class="sp-badge">3</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ticket" onclick="openModal()">
+        <div class="ticket-top">
+          <span class="ticket-id">US-07</span>
+          <div class="prio-dot" style="background:var(--prio-low)" title="Priorité basse"></div>
+        </div>
+        <div class="ticket-title">Sauvegarder mes tickets automatiquement</div>
+        <div class="ticket-footer">
+          <div class="ticket-tags">
+            <span class="tag tag-back">Back</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:5px">
+            <div class="assignee-mini" style="background:#E8F5E9;color:#2E7D32">RA</div>
+            <span class="sp-badge">2</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <button class="add-ticket-btn" onclick="openModal()">+ Ajouter un ticket</button>
+  </div>
+
+  <!-- IN PROGRESS -->
+  <div class="column">
+    <div class="col-header">
+      <div class="col-title">
+        <div class="col-dot" style="background:#FF9A1F"></div>
+        In Progress
+        <span class="count-badge">2</span>
+      </div>
+      <button class="col-add">+</button>
+    </div>
+    <div class="col-body">
+
+      <div class="ticket" onclick="openModal()">
+        <div class="ticket-top">
+          <span class="ticket-id">US-03</span>
+          <div class="prio-dot" style="background:var(--prio-high)"></div>
+        </div>
+        <div class="ticket-title">Voir le tableau Kanban avec les 4 colonnes</div>
+        <div class="ticket-footer">
+          <div class="ticket-tags">
+            <span class="tag tag-ui">UI</span>
+            <span class="tag tag-back">Back</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:5px">
+            <div class="assignee-mini" style="background:#FFF0F6;color:#C2185B">AS</div>
+            <span class="sp-badge">8</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ticket" onclick="openModal()">
+        <div class="ticket-top">
+          <span class="ticket-id">US-05</span>
+          <div class="prio-dot" style="background:var(--prio-med)"></div>
+        </div>
+        <div class="ticket-title">Déplacer un ticket entre les colonnes</div>
+        <div class="ticket-footer">
+          <div class="ticket-tags">
+            <span class="tag tag-ui">UI</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:5px">
+            <div class="assignee-mini" style="background:#EDE7F6;color:#512DA8">LA</div>
+            <span class="sp-badge">5</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <button class="add-ticket-btn">+ Ajouter un ticket</button>
+  </div>
+
+  <!-- ON REVIEW -->
+  <div class="column">
+    <div class="col-header">
+      <div class="col-title">
+        <div class="col-dot" style="background:#2D6BE4"></div>
+        On Review
+        <span class="count-badge">1</span>
+      </div>
+      <button class="col-add">+</button>
+    </div>
+    <div class="col-body">
+
+      <div class="ticket" onclick="openModal()">
+        <div class="ticket-top">
+          <span class="ticket-id">US-04</span>
+          <div class="prio-dot" style="background:var(--prio-high)"></div>
+        </div>
+        <div class="ticket-title">Ajouter un ticket (Product Owner)</div>
+        <div class="ticket-footer">
+          <div class="ticket-tags">
+            <span class="tag tag-ui">UI</span>
+            <span class="tag tag-back">Back</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:5px">
+            <div class="assignee-mini" style="background:#E3F2FD;color:#1565C0">PO</div>
+            <span class="sp-badge">5</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="ia-hint">
+      <div class="ia-dot"></div>
+      IA disponible sur ce sprint
+    </div>
+    <button class="add-ticket-btn">+ Ajouter un ticket</button>
+  </div>
+
+  <!-- DONE -->
+  <div class="column">
+    <div class="col-header">
+      <div class="col-title">
+        <div class="col-dot" style="background:#4CAF82"></div>
+        Done
+        <span class="count-badge">1</span>
+      </div>
+      <button class="col-add">+</button>
+    </div>
+    <div class="col-body">
+
+      <div class="ticket" style="opacity:0.7" onclick="openModal()">
+        <div class="ticket-top">
+          <span class="ticket-id">US-06</span>
+          <div class="prio-dot" style="background:var(--prio-med)"></div>
+        </div>
+        <div class="ticket-title">Consulter les détails d'un ticket</div>
+        <div class="ticket-footer">
+          <div class="ticket-tags">
+            <span class="tag tag-ui">UI</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:5px">
+            <div class="assignee-mini" style="background:#E8F5E9;color:#2E7D32">RA</div>
+            <span class="sp-badge">3</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <button class="add-ticket-btn">+ Ajouter un ticket</button>
+  </div>
+
+</div>
+
+<!-- ── MODAL: détail ticket ── -->
+<div class="modal-overlay" id="modal" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);margin-bottom:5px">US-01 · Sprint 1</div>
+        <div class="modal-title">Connexion à mon compte</div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+
+    <div class="modal-meta">
+      <div class="meta-item">
+        Priorité : <span class="meta-value" style="color:var(--prio-high);margin-left:4px">● Haute</span>
+      </div>
+      <div class="meta-item">
+        Points : <span class="meta-value" style="margin-left:4px">5 SP</span>
+      </div>
+      <div class="meta-item">
+        Assigné à : <span class="meta-value" style="margin-left:4px">Product Owner</span>
+      </div>
+    </div>
+
+    <div class="modal-section">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px">
+        <div class="modal-label">Statut</div>
+      </div>
+      <select>
+        <option>To Do</option>
+        <option>In Progress</option>
+        <option>On Review</option>
+        <option>Done</option>
+      </select>
+    </div>
+
+    <div class="modal-section">
+      <div class="modal-label">Description</div>
+      <div style="font-size:13px;color:var(--text);line-height:1.55">
+        En tant qu'utilisateur, je veux me connecter à mon compte afin d'accéder à mes tickets et au tableau Kanban.
+      </div>
+    </div>
+
+    <div class="modal-section">
+      <div class="modal-label">Critères d'acceptation</div>
+      <ul class="criteria-list">
+        <li><span class="check-icon">✓</span> L'utilisateur peut saisir email et mot de passe</li>
+        <li><span class="check-icon">✓</span> Un message d'erreur s'affiche si les identifiants sont incorrects</li>
+        <li><span class="check-icon">✓</span> Une session est créée et persistée après connexion</li>
+        <li><span class="check-icon">✓</span> Un bouton "Se déconnecter" est accessible depuis l'interface</li>
+      </ul>
+      <div class="ia-generated">
+        ✦ Générés automatiquement par l'IA à partir du titre
+      </div>
+    </div>
+
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
+      <button class="btn" onclick="closeModal()">Fermer</button>
+      <button class="btn btn-primary">Sauvegarder</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openModal() {
+    document.getElementById('modal').classList.add('open');
+  }
+  function closeModal() {
+    document.getElementById('modal').classList.remove('open');
+  }
+  function closeModalOutside(e) {
+    if (e.target === document.getElementById('modal')) closeModal();
+  }
+</script>
+
+</body>
+</html>
